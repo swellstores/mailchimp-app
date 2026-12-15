@@ -3,7 +3,7 @@
 	"id": "mailchimp",
 	"name": "Mailchimp",
 	"type": "integration",
-	"version": "1.4.7",
+	"version": "1.4.8",
 	"permissions": [],
 	"integrations": [
 		"mailchimp"
