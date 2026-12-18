@@ -32,13 +32,13 @@
       "id": "remote_id",
       "label": "Mailchimp member ID",
       "type": "text",
-      "description": "The MD5 of the lowercased email address. Mailchimp calls it the subscriber hash."
+      "description": "Mailchimp's subscriber hash"
     },
     {
       "id": "remote_email",
       "label": "Subscribed as",
       "type": "text",
-      "description": "The address this account was last pushed under. Differs from the account email only between an address change and the next successful push."
+      "description": "Differs from the account email only until an address change is synced"
     },
     {
       "id": "last_synced_at",
@@ -64,13 +64,13 @@
       "id": "remote_key",
       "label": "Sync key",
       "type": "text",
-      "description": "Identifier Mailchimp uses to match this customer. Always the Swell account id."
+      "description": "Always the Swell account ID"
     },
     {
       "id": "resync_requested",
       "label": "Re-sync on save",
       "type": "toggle",
-      "description": "Turn on and save to push this account to Mailchimp again. Switches itself off once the push finishes."
+      "description": "Turns itself off once sent"
     }
   ],
   "views": [

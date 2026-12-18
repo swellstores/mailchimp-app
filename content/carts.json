@@ -34,13 +34,13 @@
       "id": "remote_key",
       "label": "Sync key",
       "type": "text",
-      "description": "Identifier Mailchimp uses to match this cart. Always the Swell cart id."
+      "description": "Always the Swell cart ID"
     },
     {
       "id": "resync_requested",
       "label": "Re-sync on save",
       "type": "toggle",
-      "description": "Turn on and save to push this cart to Mailchimp again. Switches itself off once the push finishes."
+      "description": "Turns itself off once sent"
     }
   ],
   "views": [

@@ -1,14 +1,13 @@
 {
   "$schema": "https://json.swell.store/setting.json",
   "label": "Mailchimp",
-  "description": "Two-way ecommerce sync with Mailchimp: customers, products, carts and orders into a Mailchimp ecommerce store, plus inbound unsubscribe, cleaned and email-change webhooks written back to the Swell account. Disable the native Mailchimp integration before enabling this app, otherwise every customer email is pushed twice.",
+  "description": "Turn off the built-in Mailchimp integration first, or every customer reaches Mailchimp twice.",
   "actions": [
     {
       "id": "test_connection",
       "label": "Test connection",
       "function": "test-connection",
-      "loading_label": "Testing…",
-      "hint": "Checks the API key and audience ID with Mailchimp"
+      "loading_label": "Testing…"
     }
   ],
   "fields": [
@@ -17,7 +16,7 @@
       "label": "Enable Mailchimp sync",
       "type": "toggle",
       "default": false,
-      "description": "Master switch. While off, nothing is pushed to Mailchimp and incoming webhooks are acknowledged but ignored. Every handler checks this in code — app settings cannot be used in function conditions, see the README."
+      "description": "While off, nothing is sent and Mailchimp's webhooks are ignored"
     },
     {
       "type": "field_group",
@@ -28,52 +27,52 @@
           "label": "API key",
           "type": "secret",
           "required": true,
-          "description": "Found in Mailchimp → Profile → Extras → API keys. Keep the datacenter suffix: a key ending in \"-us14\" means the API lives at https://us14.api.mailchimp.com/3.0, and this app derives that host from the key automatically."
+          "description": "Mailchimp → Profile → Extras → API keys. Copy the whole key, including the ending like -us14."
         },
         {
           "id": "list_id",
           "label": "Audience ID",
           "type": "text",
           "required": true,
-          "description": "Found in Mailchimp → Audience → Settings → Audience name and defaults, shown as \"Audience ID\". Ecommerce stores are permanently bound to one audience, so this cannot be changed after the store is created — Mailchimp rejects it."
+          "description": "Mailchimp → Audience → Settings → Audience name and defaults. Can't be changed once the Mailchimp store is created."
         },
         {
           "id": "api_base",
           "label": "API base URL override",
           "type": "text",
-          "description": "Optional. Leave empty to derive https://<dc>.api.mailchimp.com/3.0 from the API key's datacenter suffix. Set it only to point at a mock server, or if a key somehow arrives without a suffix."
+          "description": "Leave empty. Only for a test server, or a key without the -us14 ending."
         }
       ]
     },
     {
       "type": "field_group",
       "label": "Ecommerce store",
-      "description": "Mailchimp holds ecommerce data inside a store record that must exist before any customer, product, cart or order can be written. Run the setup route once after filling these in.",
+      "description": "Created in Mailchimp when setup runs",
       "fields": [
         {
           "id": "store_id",
           "label": "Store ID",
           "type": "text",
-          "description": "The Mailchimp ecommerce store id this app owns. Leave empty to use the Swell store id. Changing it after records have synced orphans everything already pushed."
+          "description": "Leave empty to use the Swell store ID. Changing it after syncing starts over with a new, empty Mailchimp store."
         },
         {
           "id": "store_name",
           "label": "Store name",
           "type": "text",
-          "description": "Shown in Mailchimp's ecommerce reports. Defaults to the Swell store id when empty."
+          "description": "Shown in Mailchimp's reports. Defaults to the Swell store ID."
         },
         {
           "id": "store_currency",
           "label": "Store currency",
           "type": "text",
           "default": "USD",
-          "description": "Three-letter ISO code for the Mailchimp store record. Individual orders and carts still carry their own currency; this is only the store's reporting default."
+          "description": "Reporting currency in Mailchimp. Orders and carts carry their own."
         },
         {
           "id": "store_domain",
           "label": "Storefront domain",
           "type": "text",
-          "description": "Optional, e.g. shop.example.com. Mailchimp requires it for Connected Sites and Google Ads, and it is used to build product and order URLs."
+          "description": "Like shop.example.com. Used for product and order links, and needed for Mailchimp's Connected Sites and Google Ads."
         }
       ]
     },
@@ -86,7 +85,7 @@
           "label": "Push records to Mailchimp",
           "type": "select",
           "default": "automatic",
-          "description": "When a record is first sent to Mailchimp. Automatically sends new customers, products, carts and submitted orders as they appear. Manual sends a record for the first time only through the backfill or Re-sync on save. Either way, a record already in Mailchimp is kept up to date when it changes (with Sync edits on), including order status and opt-outs.",
+          "description": "Either way, records already in Mailchimp get their changes while Sync edits is on",
           "options": [
             {
               "value": "automatic",
@@ -103,28 +102,28 @@
           "label": "Sync customer accounts",
           "type": "toggle",
           "default": true,
-          "description": "Send each Swell account to the Mailchimp ecommerce store as a customer and to the audience as a member. Customers who opted in are subscribed. Customers with no answer are added as transactional contacts, who get order emails but no campaigns. Customers who opted out are unsubscribed if they are already in the audience, and otherwise not added. The built-in integration only adds opted-in customers."
+          "description": "Opted-in customers are subscribed. Customers with no answer are added as transactional contacts, who get order emails but no campaigns. Opted-out customers are unsubscribed, or not added."
         },
         {
           "id": "sync_products",
           "label": "Sync products",
           "type": "toggle",
           "default": true,
-          "description": "Push products and their variants. Carts and orders reference these, so Mailchimp rejects a cart or order line whose product has never been pushed."
+          "description": "Mailchimp rejects cart and order lines for products it hasn't received"
         },
         {
           "id": "sync_carts",
           "label": "Sync carts",
           "type": "toggle",
           "default": true,
-          "description": "Push carts so Mailchimp's abandoned-cart automation has something to act on. A cart is deleted from Mailchimp the moment it converts to an order, which is what stops the automation emailing a customer who already bought."
+          "description": "For abandoned-cart emails. A cart is removed from Mailchimp when it becomes an order, so buyers aren't reminded."
         },
         {
           "id": "cart_scope",
           "label": "Which carts to sync",
           "type": "select",
           "default": "all",
-          "description": "Mailchimp starts its abandoned-cart timer when the cart arrives, so \"All active carts\" is the setting that actually produces abandoned-cart emails. Choose abandoned-only to cut outbound traffic at the cost of the automation firing late.",
+          "description": "Mailchimp's abandoned-cart timer starts when a cart arrives, so with abandoned carts only, its emails go out later",
           "options": [
             {
               "value": "all",
@@ -141,42 +140,40 @@
           "label": "Sync orders",
           "type": "toggle",
           "default": true,
-          "description": "Push orders, which is what makes purchase history, post-purchase automations and product-recommendation blocks work."
+          "description": "For purchase history, order emails and product recommendations"
         },
         {
           "id": "event_created",
           "label": "Sync new records",
           "type": "toggle",
-          "default": true,
-          "description": "Push a record to Mailchimp the first time it is created or submitted."
+          "default": true
         },
         {
           "id": "event_updated",
           "label": "Sync edits",
           "type": "toggle",
-          "default": true,
-          "description": "Re-push a record when it changes. Pushes are idempotent — the Swell record id is the key Mailchimp matches on — so a re-push updates rather than duplicates."
+          "default": true
         },
         {
           "id": "event_deleted",
           "label": "Sync deletions",
           "type": "toggle",
           "default": false,
-          "description": "Delete the record in Mailchimp when it is deleted in Swell. Off by default: Mailchimp deletions are unrecoverable and take the associated ecommerce reporting with them. Carts are always deleted on conversion regardless of this setting, because leaving them would keep abandoned-cart emails going to customers who bought."
+          "description": "Mailchimp can't undo a deletion, and its reports lose the record. Carts that become orders are always removed."
         },
         {
           "id": "push_optout",
           "label": "Push opt-in changes to Mailchimp",
           "type": "toggle",
           "default": true,
-          "description": "When an account's marketing opt-in is switched off in Swell, unsubscribe the matching audience member. When it is switched on, subscribe them, and send the customer to Mailchimp if they were not there yet (unless Push records is manual). Someone who unsubscribed through Mailchimp is in Mailchimp's compliance state and cannot be re-subscribed by an app, so they are set to pending instead and Mailchimp emails them to confirm. Opt-in changes are edits, so they also need Sync edits on. When this is off, opt-in changes leave an existing member's status alone."
+          "description": "Needs Sync edits. Someone who unsubscribed through Mailchimp gets Mailchimp's confirmation email instead of being subscribed again."
         },
         {
           "id": "archive_on_delete",
           "label": "Archive audience member when an account is deleted",
           "type": "toggle",
           "default": true,
-          "description": "When a customer account is deleted in Swell, archive their audience member in Mailchimp, as the built-in integration does. Archiving is reversible in Mailchimp. The ecommerce customer and its order history are kept."
+          "description": "Archiving can be undone in Mailchimp. The customer's order history is kept."
         }
       ]
     },
@@ -188,39 +185,39 @@
           "id": "webhook_secret",
           "label": "Webhook secret",
           "type": "secret",
-          "description": "Any random string of 16 characters or more. Added to the public callback URL and compared on every delivery. Required before the setup route will register webhooks with Mailchimp. Re-run setup after changing it."
+          "description": "Any random string of 16 characters or more. Needed for setup to register webhooks. Run setup again after changing it."
         },
         {
           "id": "webhook_signing_secret",
           "label": "Webhook signing secret",
           "type": "secret",
-          "description": "Optional, and only if your Mailchimp account issues one. Newer accounts sign deliveries with an X-Mailchimp-Signature header (t=<unix>,v1=<hmac-sha256>); paste the signing secret here to have every delivery's signature verified as well as its URL secret. The value is shown once, at webhook creation, and cannot be retrieved afterwards."
+          "description": "Only if setup returns one. Mailchimp shows it once."
         },
         {
           "id": "webhook_writeback",
           "label": "Write unsubscribes back to Swell",
           "type": "toggle",
           "default": true,
-          "description": "When Mailchimp reports an unsubscribe or a cleaned address, clear email_optin on the matching Swell account; when it reports an email change, update the account's address. This is the only part of the app that writes a field outside its own $app namespace — see functions/lib/account-writeback.ts."
+          "description": "Unsubscribes, bounces and email changes in Mailchimp update the Swell account"
         },
         {
           "id": "callback_url",
           "label": "Callback URL override",
           "type": "text",
-          "description": "Optional. The public URL Mailchimp should post to. Leave empty to derive it from the store id and this app's ObjectId. Public route functions resolve the live environment only, so set this to a tunnel while developing against a test-only push."
+          "description": "Leave empty. Only for pointing Mailchimp somewhere else, like a tunnel during development."
         },
         {
           "id": "app_object_id",
           "label": "App ObjectId override",
           "type": "text",
-          "description": "Optional escape hatch. A public route resolves at /functions/<24-character hex ObjectId>/<name> — NOT at /functions/mailchimp/<name>, which returns 404 while Mailchimp still reports the subscription as created. The app normally discovers the ObjectId from the platform's own function registry; paste the id= value from .swellrc here if that lookup ever fails."
+          "description": "Leave empty unless setup says it couldn't work out the webhook address"
         },
         {
           "id": "allow_test_payload",
           "label": "Accept test webhook payloads",
           "type": "toggle",
           "default": false,
-          "description": "Development aid. Lets the webhook function accept a JSON body instead of Mailchimp's form-encoded one, so the route can be exercised with `swell api post`. Keep this off in production."
+          "description": "For development only. Keep it off."
         }
       ]
     }

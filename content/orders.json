@@ -34,13 +34,13 @@
       "id": "remote_key",
       "label": "Sync key",
       "type": "text",
-      "description": "Identifier Mailchimp uses to match this order. Always the Swell order id."
+      "description": "Always the Swell order ID"
     },
     {
       "id": "resync_requested",
       "label": "Re-sync on save",
       "type": "toggle",
-      "description": "Turn on and save to push this order to Mailchimp again. Switches itself off once the push finishes."
+      "description": "Turns itself off once sent"
     }
   ],
   "views": [

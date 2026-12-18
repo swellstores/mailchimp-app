@@ -24,7 +24,7 @@
       "id": "variant_count",
       "label": "Variants pushed",
       "type": "number",
-      "description": "Mailchimp requires at least one variant. A product with no Swell variants is pushed with a single default variant whose id is the product id."
+      "description": "A product without variants is sent as one variant"
     },
     {
       "id": "last_synced_at",
@@ -40,13 +40,13 @@
       "id": "remote_key",
       "label": "Sync key",
       "type": "text",
-      "description": "Identifier Mailchimp uses to match this product, and the id cart and order lines reference. Always the Swell product id."
+      "description": "Always the Swell product ID"
     },
     {
       "id": "resync_requested",
       "label": "Re-sync on save",
       "type": "toggle",
-      "description": "Turn on and save to push this product to Mailchimp again. Switches itself off once the push finishes."
+      "description": "Turns itself off once sent"
     }
   ],
   "views": [
