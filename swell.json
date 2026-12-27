@@ -41,27 +41,27 @@
 	"images": [
 		{
 			"id": "cover",
-			"image_src": "assets/screenshots/01-cover.png",
 			"title": "Mailchimp for Swell",
-			"description": "Customers, products, carts and orders stay in sync with Mailchimp, and unsubscribes come back to Swell."
+			"description": "Customers, products, carts and orders stay in sync with Mailchimp, and unsubscribes come back to Swell.",
+			"image_src": "assets/screenshots/1-cover.png"
 		},
 		{
-			"id": "flow",
-			"image_src": "assets/screenshots/02-how-it-works.png",
-			"title": "Two-way sync",
-			"description": "Store data goes to Mailchimp as it changes, and unsubscribes, bounces and email changes made in Mailchimp come back."
+			"id": "how-it-works",
+			"title": "Store and audience in step both ways",
+			"description": "Store data goes to Mailchimp as it changes, and unsubscribes, bounces and email changes made in Mailchimp come back.",
+			"image_src": "assets/screenshots/2-how-it-works.png"
 		},
 		{
 			"id": "settings",
-			"image_src": "assets/screenshots/03-settings.png",
 			"title": "Choose exactly what syncs",
-			"description": "Turn customers, products, carts and orders on or off, pick which carts count, and decide how opt-ins are handled."
+			"description": "Turn customers, products, carts and orders on or off, pick which carts to send, and have records pushed automatically.",
+			"image_src": "assets/screenshots/3-settings.png"
 		},
 		{
-			"id": "automations",
-			"image_src": "assets/screenshots/04-automations.png",
-			"title": "Mailchimp's ecommerce features, on",
-			"description": "Abandoned-cart emails, order notifications, product recommendations, purchase segments and order history."
+			"id": "unsubscribes",
+			"title": "Unsubscribes come back to Swell",
+			"description": "When someone unsubscribes in Mailchimp, their opt-in is switched off in Swell, and their customer page shows it.",
+			"image_src": "assets/screenshots/4-unsubscribes.png"
 		}
 	]
 }
